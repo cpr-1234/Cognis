@@ -89,6 +89,8 @@ export default function DataExportPage() {
         let headers = [];
         let rows = [];
 
+        const csvEscape = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
+
         if (exportType === "raw_trials") {
           headers = [
             "AnonymousParticipantId",
@@ -106,18 +108,23 @@ export default function DataExportPage() {
 
           allSessions.forEach((s) => {
             (s.trialResponses || []).forEach((t, idx) => {
+              const correctResp = t.correctResponse ?? t.expectedResponse ?? "";
+              const chosenOpt = t.chosenOption ?? t.participantResponse ?? t.actualResponse ?? "";
+              const isCorr = t.isCorrect !== undefined ? t.isCorrect : t.correct;
+              const rt = t.reactionTimeMs != null ? t.reactionTimeMs : (t.reactionTime != null ? t.reactionTime : "");
+
               rows.push([
-                s.anonymousParticipantId,
-                `"${(s.experimentTitle || "").replace(/"/g, '""')}"`,
-                s.completedAt ? new Date(s.completedAt).toISOString() : "",
+                csvEscape(s.anonymousParticipantId),
+                csvEscape(s.experimentTitle),
+                csvEscape(s.completedAt ? new Date(s.completedAt).toISOString() : ""),
                 idx + 1,
-                `"${(t.stimulusType || "").replace(/"/g, '""')}"`,
-                `"${(t.stimulusValue || "").replace(/"/g, '""')}"`,
-                `"${(t.displayColor || "").replace(/"/g, '""')}"`,
-                `"${(t.correctResponse || "").replace(/"/g, '""')}"`,
-                `"${(t.chosenOption || "").replace(/"/g, '""')}"`,
-                t.isCorrect ? "TRUE" : "FALSE",
-                t.reactionTimeMs != null ? t.reactionTimeMs : "",
+                csvEscape(t.stimulusType),
+                csvEscape(t.stimulusValue),
+                csvEscape(t.displayColor),
+                csvEscape(correctResp),
+                csvEscape(chosenOpt),
+                isCorr === undefined || isCorr === null ? "" : isCorr ? "TRUE" : "FALSE",
+                rt,
               ]);
             });
           });
@@ -134,9 +141,9 @@ export default function DataExportPage() {
 
           allSessions.forEach((s) => {
             rows.push([
-              s.anonymousParticipantId,
-              `"${(s.experimentTitle || "").replace(/"/g, '""')}"`,
-              s.completedAt ? new Date(s.completedAt).toISOString() : "",
+              csvEscape(s.anonymousParticipantId),
+              csvEscape(s.experimentTitle),
+              csvEscape(s.completedAt ? new Date(s.completedAt).toISOString() : ""),
               s.summary?.accuracy ?? "",
               s.summary?.meanReactionTimeMs ?? "",
               s.summary?.medianReactionTimeMs ?? "",
@@ -145,8 +152,11 @@ export default function DataExportPage() {
           });
         }
 
-        const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
-        triggerDownload(encodeURI(csvContent), `cognis_export_${exportType}_${Date.now()}.csv`);
+        const csvText = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+        const blob = new Blob(["\uFEFF" + csvText], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        triggerDownload(url, `cognis_export_${exportType}_${Date.now()}.csv`);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
 
       setDownloadSuccess(true);

@@ -73,34 +73,39 @@ export default function ExperimentResults() {
       "ReactionTimeMs",
     ];
 
+    const csvEscape = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
+
     const rows = [];
     sessions.forEach((s) => {
       const anonId = s.anonymousParticipantId || "P-UNKNOWN";
       const completedAt = s.completedAt ? new Date(s.completedAt).toISOString() : "";
 
       (s.trialResponses || []).forEach((t, idx) => {
+        const correctResp = t.correctResponse ?? t.expectedResponse ?? "";
+        const participantResp = t.chosenOption ?? t.participantResponse ?? t.actualResponse ?? "";
+        const isCorr = t.isCorrect !== undefined ? t.isCorrect : t.correct;
+        const rt = t.reactionTimeMs != null ? t.reactionTimeMs : (t.reactionTime != null ? t.reactionTime : "");
+
         rows.push([
-          anonId,
-          completedAt,
+          csvEscape(anonId),
+          csvEscape(completedAt),
           idx + 1,
-          `"${(t.stimulusType || "").replace(/"/g, '""')}"`,
-          `"${(t.stimulusValue || "").replace(/"/g, '""')}"`,
-          `"${(t.displayColor || "").replace(/"/g, '""')}"`,
-          `"${(t.correctResponse || "").replace(/"/g, '""')}"`,
-          `"${(t.chosenOption || "").replace(/"/g, '""')}"`,
-          t.isCorrect ? "TRUE" : "FALSE",
-          t.reactionTimeMs != null ? t.reactionTimeMs : "",
+          csvEscape(t.stimulusType),
+          csvEscape(t.stimulusValue),
+          csvEscape(t.displayColor),
+          csvEscape(correctResp),
+          csvEscape(participantResp),
+          isCorr === undefined || isCorr === null ? "" : isCorr ? "TRUE" : "FALSE",
+          rt,
         ]);
       });
     });
 
-    const csvContent =
-      "data:text/csv;charset=utf-8," +
-      [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
-
-    const encodedUri = encodeURI(csvContent);
+    const csvText = [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
+    const blob = new Blob(["\uFEFF" + csvText], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
+    link.setAttribute("href", url);
     link.setAttribute(
       "download",
       `experiment_${experiment?.title?.replace(/[^a-z0-9]/gi, "_").toLowerCase() || id}_results.csv`
@@ -108,6 +113,7 @@ export default function ExperimentResults() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   return (
