@@ -160,17 +160,30 @@ const googleAuth = async (req, res) => {
 
     const googlePayload = await googleResponse.json();
 
+    // Verify issuer matches Google
+    if (
+      googlePayload.iss &&
+      googlePayload.iss !== 'accounts.google.com' &&
+      googlePayload.iss !== 'https://accounts.google.com'
+    ) {
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid Google token issuer.',
+      });
+    }
+
     // Verify Audience against configured Client ID if set
     const configuredClientId = process.env.GOOGLE_CLIENT_ID ? process.env.GOOGLE_CLIENT_ID.trim() : '';
     if (configuredClientId && googlePayload.aud !== configuredClientId) {
       console.warn('Google Client ID mismatch:', { tokenAud: googlePayload.aud, configured: configuredClientId });
       return res.status(401).json({
         success: false,
-        message: `Google token audience mismatch.`,
+        message: 'Google token audience mismatch. Ensure backend GOOGLE_CLIENT_ID matches frontend VITE_GOOGLE_CLIENT_ID.',
       });
     }
 
     const { sub, email, name, picture, email_verified } = googlePayload;
+    const isEmailVerified = email_verified === 'true' || email_verified === true;
 
     if (!email) {
       return res.status(400).json({
@@ -190,7 +203,7 @@ const googleAuth = async (req, res) => {
       // Update Google ID or avatar if not already set
       if (!researcher.googleId && sub) researcher.googleId = sub;
       if (!researcher.avatar && picture) researcher.avatar = picture;
-      if (email_verified) researcher.isEmailVerified = true;
+      if (isEmailVerified) researcher.isEmailVerified = true;
       await researcher.save();
     } else {
       // Create new Researcher from Google account
@@ -201,7 +214,7 @@ const googleAuth = async (req, res) => {
         avatar: picture || '',
         authProvider: 'google',
         role: 'researcher',
-        isEmailVerified: email_verified === 'true' || email_verified === true,
+        isEmailVerified,
       });
       await researcher.save();
     }

@@ -11,10 +11,10 @@ export const AuthProvider = ({ children }) => {
   const [error, setError] = useState(null);
   const [successMsg, setSuccessMsg] = useState(null);
 
-  const clearMessages = () => {
+  const clearMessages = useCallback(() => {
     setError(null);
     setSuccessMsg(null);
-  };
+  }, []);
 
   // Helper to format user object so both friend's code (user.first_name) and our code (researcher.name) work
   const formatUser = (data) => {
@@ -58,7 +58,7 @@ export const AuthProvider = ({ children }) => {
   }, [checkAuth]);
 
   // Handle successful authentication
-  const handleAuthSuccess = (data, successMessage = null) => {
+  const handleAuthSuccess = useCallback((data, successMessage = null) => {
     if (data.token) {
       localStorage.setItem('cognis_researcher_token', data.token);
       setToken(data.token);
@@ -71,7 +71,7 @@ export const AuthProvider = ({ children }) => {
     if (successMessage) {
       setSuccessMsg(successMessage);
     }
-  };
+  }, []);
 
   // 1. Email/Password Login
   const login = async (email, password) => {
@@ -108,7 +108,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   // 3. Google OAuth Login
-  const loginWithGoogle = async (credential) => {
+  const loginWithGoogle = useCallback(async (credential) => {
     clearMessages();
     setIsActionLoading(true);
     try {
@@ -122,7 +122,7 @@ export const AuthProvider = ({ children }) => {
     } finally {
       setIsActionLoading(false);
     }
-  };
+  }, [clearMessages, handleAuthSuccess]);
 
   // 4. Logout
   const logout = () => {

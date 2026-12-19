@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || '';
+const API_BASE = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
 const AUTH_API = `${API_BASE}/api/auth`;
 const STUDY_API = `${API_BASE}/api`;
 
@@ -15,15 +15,56 @@ const request = async (baseUrl, endpoint, options = {}) => {
     headers['Authorization'] = `Bearer ${token}`;
   }
 
-  const response = await fetch(`${baseUrl}${endpoint}`, {
-    ...options,
-    headers,
-  });
+  let response;
+  try {
+    response = await fetch(`${baseUrl}${endpoint}`, {
+      ...options,
+      headers,
+    });
+  } catch (err) {
+    const target = API_BASE || 'this origin (/api)';
+    const error = new Error(
+      `Unable to reach the backend API (${target}). Check VITE_API_URL and backend CORS configuration.`
+    );
+    error.cause = err;
+    throw error;
+  }
 
-  const data = await response.json().catch(() => ({}));
+  const contentType = response.headers.get('content-type') || '';
+  const rawText = await response.text();
+  let data = {};
+
+  if (rawText && contentType.includes('application/json')) {
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      data = {};
+    }
+  } else if (rawText) {
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      data = {};
+    }
+  }
 
   if (!response.ok) {
-    const error = new Error(data.message || 'An error occurred');
+    const vercelError = response.headers.get('x-vercel-error');
+    let fallbackMessage = `Request failed (${response.status})`;
+
+    if (vercelError === 'DEPLOYMENT_NOT_FOUND') {
+      fallbackMessage =
+        'Backend deployment not found (404 DEPLOYMENT_NOT_FOUND). Update VITE_API_URL to your active backend Vercel URL and redeploy.';
+    } else if (response.status === 404 && !API_BASE) {
+      fallbackMessage =
+        'Backend API not found (404). Set VITE_API_URL in your Vercel frontend environment variables and redeploy.';
+    } else if (vercelError) {
+      fallbackMessage = `Backend error (${response.status} ${vercelError}).`;
+    } else if (rawText && !contentType.includes('text/html')) {
+      fallbackMessage = `Request failed (${response.status}): ${rawText.slice(0, 140).trim()}`;
+    }
+
+    const error = new Error(data.message || fallbackMessage);
     error.status = response.status;
     error.data = data;
     throw error;
