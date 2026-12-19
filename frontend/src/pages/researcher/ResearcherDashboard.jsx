@@ -71,7 +71,7 @@ function ExperimentCard({ exp, onViewReadings }) {
             borderRadius: 6,
             padding: '3px 10px',
             fontSize: 11,
-            color: copied ? 'var(--success)' : '#38bdf8',
+            color: copied ? 'var(--success)' : 'var(--cyan)',
             cursor: 'pointer',
             fontFamily: 'monospace',
             fontWeight: 600,
@@ -505,7 +505,7 @@ export default function ResearcherDashboard() {
             <div style={{
               position: 'fixed',
               inset: 0,
-              background: 'rgba(0,0,0,0.75)',
+              background: 'var(--bg-backdrop)',
               backdropFilter: 'blur(8px)',
               display: 'flex',
               alignItems: 'center',
@@ -527,7 +527,7 @@ export default function ResearcherDashboard() {
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid var(--border)', paddingBottom: '12px' }}>
                   <div>
-                    <h3 style={{ color: '#fff', fontSize: '1.15rem' }}>
+                    <h3 style={{ color: 'var(--text-primary)', fontSize: '1.15rem' }}>
                       Anonymized Student Readings
                     </h3>
                     <p style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', marginTop: '2px' }}>
@@ -549,7 +549,7 @@ export default function ResearcherDashboard() {
                   padding: '8px 12px',
                   marginBottom: '16px',
                   fontSize: '0.78rem',
-                  color: '#a7f3d0',
+                  color: 'var(--success)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: 8
@@ -580,11 +580,11 @@ export default function ResearcherDashboard() {
                       </thead>
                       <tbody>
                         {selectedStudyReadings.list.map((item, idx) => (
-                          <tr key={idx} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)', fontFamily: 'monospace' }}>
-                            <td style={{ padding: '10px 8px', color: '#38bdf8', fontWeight: 600 }}>{item.anonymousId}</td>
-                            <td style={{ padding: '10px 8px', color: '#4ade80' }}>{item.reading?.reactionTimeMs} ms</td>
-                            <td style={{ padding: '10px 8px', color: '#facc15' }}>{item.reading?.accuracy}%</td>
-                            <td style={{ padding: '10px 8px', color: '#e2e8f0' }}>{item.reading?.score}</td>
+                          <tr key={idx} style={{ borderBottom: '1px solid var(--border)', fontFamily: 'monospace' }}>
+                            <td style={{ padding: '10px 8px', color: 'var(--cyan)', fontWeight: 600 }}>{item.anonymousId}</td>
+                            <td style={{ padding: '10px 8px', color: 'var(--success)' }}>{item.reading?.reactionTimeMs} ms</td>
+                            <td style={{ padding: '10px 8px', color: 'var(--warning)' }}>{item.reading?.accuracy}%</td>
+                            <td style={{ padding: '10px 8px', color: 'var(--text-primary)' }}>{item.reading?.score}</td>
                             <td style={{ padding: '10px 8px', color: 'var(--text-secondary)' }}>
                               {item.submittedAt ? new Date(item.submittedAt).toLocaleTimeString() : 'Recorded'}
                             </td>
@@ -603,7 +603,7 @@ export default function ResearcherDashboard() {
             <div style={{
               position: 'fixed',
               inset: 0,
-              background: 'rgba(0,0,0,0.75)',
+              background: 'var(--bg-backdrop)',
               backdropFilter: 'blur(8px)',
               display: 'flex',
               alignItems: 'center',
@@ -622,7 +622,7 @@ export default function ResearcherDashboard() {
                 textAlign: 'left'
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                  <h3 style={{ color: '#fff', fontSize: '1.15rem' }}>
+                  <h3 style={{ color: 'var(--text-primary)', fontSize: '1.15rem' }}>
                     Generate Unique Study Link
                   </h3>
                   <button

@@ -28,49 +28,16 @@ export default function LandingPage() {
       {/* Nav */}
       <nav className="landing-nav">
         <Link to="/" className="landing-nav-logo" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
-          <div
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: 9,
-              background: '#0a0d14',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              overflow: 'hidden',
-              flexShrink: 0,
-              border: '1px solid rgba(34, 211, 238, 0.25)',
-              boxShadow: '0 0 14px rgba(34, 211, 238, 0.25)',
-            }}
-          >
-            <img
-              src="/cognis-logo.png"
-              alt="COGNIS"
-              style={{
-                width: 34,
-                height: 34,
-                objectFit: 'cover',
-                mixBlendMode: 'screen',
-              }}
-            />
+          <div className="sidebar-logo-icon">
+            <img src="/cognis-logo.png" alt="COGNIS" />
           </div>
-          <span
-            style={{
-              fontSize: 18,
-              fontWeight: 800,
-              letterSpacing: '0.12em',
-              color: '#ffffff',
-              fontFamily: "'Inter', sans-serif",
-            }}
-          >
-            COGNIS
-          </span>
+          <span className="sidebar-logo-text">COGNIS</span>
         </Link>
 
         <div className="landing-nav-links">
           <a href="#features" className="landing-nav-link">Features</a>
           <a href="#about" className="landing-nav-link">About</a>
-          <Link to="/study/join" className="landing-nav-link" style={{ color: '#38bdf8' }}>
+          <Link to="/study/join" className="landing-nav-link" style={{ color: 'var(--cyan)' }}>
             Join Study
           </Link>
           <Link to="/researcher/login" className="landing-nav-link">Researcher Login</Link>
@@ -99,7 +66,7 @@ export default function LandingPage() {
             Start as Researcher
             <ArrowRight size={16} />
           </Link>
-          <Link to="/study/join" className="btn btn-ghost" style={{ border: '1px solid rgba(56, 189, 248, 0.4)', color: '#38bdf8' }}>
+          <Link to="/study/join" className="btn btn-ghost" style={{ border: '1px solid var(--cyan)', color: 'var(--cyan)' }}>
             Student: Join with Study Link
           </Link>
         </div>
@@ -119,24 +86,15 @@ export default function LandingPage() {
       </section>
 
       {/* Role CTA */}
-      <section style={{ padding: '0 40px 80px', maxWidth: '1200px', margin: '0 auto' }}>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: '24px',
-        }}>
+      <section id="about" style={{ padding: '0 40px 80px', maxWidth: '1200px', margin: '0 auto' }}>
+        <div className="landing-roles-grid">
           {/* Researcher card */}
-          <div style={{
-            background: 'linear-gradient(135deg, #1c1c2e, #161625)',
-            border: '1px solid rgba(124,106,247,0.2)',
-            borderRadius: '20px',
-            padding: '40px',
-          }}>
+          <div className="role-card role-card-researcher">
             <div style={{ fontSize: '2.5rem', marginBottom: '16px' }}>🔬</div>
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '12px', color: '#f0f0f0' }}>
+            <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '12px', color: 'var(--text-primary)' }}>
               For Researchers
             </h3>
-            <p style={{ color: '#a0a0a0', fontSize: '14px', marginBottom: '24px', lineHeight: '1.7' }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '14px', marginBottom: '24px', lineHeight: '1.7' }}>
               Build experiments, recruit participants, and analyze results — all in one platform. 
               No coding required.
             </p>
@@ -146,17 +104,12 @@ export default function LandingPage() {
           </div>
 
           {/* Participant card */}
-          <div style={{
-            background: 'linear-gradient(135deg, #1a2a1a, #161e16)',
-            border: '1px solid rgba(34,197,94,0.15)',
-            borderRadius: '20px',
-            padding: '40px',
-          }}>
+          <div className="role-card role-card-participant">
             <div style={{ fontSize: '2.5rem', marginBottom: '16px' }}>🧠</div>
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '12px', color: '#f0f0f0' }}>
+            <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '12px', color: 'var(--text-primary)' }}>
               For Participants
             </h3>
-            <p style={{ color: '#a0a0a0', fontSize: '14px', marginBottom: '24px', lineHeight: '1.7' }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '14px', marginBottom: '24px', lineHeight: '1.7' }}>
               Contribute to groundbreaking cognitive research. Join experiments using a simple code 
               provided by your researcher.
             </p>

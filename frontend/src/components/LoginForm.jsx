@@ -48,7 +48,7 @@ export const LoginForm = ({ onSuccess }) => {
           borderRadius: '8px',
           background: 'rgba(239, 68, 68, 0.12)',
           border: '1px solid rgba(239, 68, 68, 0.28)',
-          color: '#fca5a5',
+          color: 'var(--danger)',
           fontSize: 13,
           marginBottom: 16,
           textAlign: 'left'
@@ -67,7 +67,7 @@ export const LoginForm = ({ onSuccess }) => {
           borderRadius: '8px',
           background: 'rgba(34, 197, 94, 0.12)',
           border: '1px solid rgba(34, 197, 94, 0.28)',
-          color: '#86efac',
+          color: 'var(--success)',
           fontSize: 13,
           marginBottom: 16,
           textAlign: 'left'

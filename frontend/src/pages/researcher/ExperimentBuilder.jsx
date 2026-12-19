@@ -313,7 +313,7 @@ function TrialCard({ trial, index, total, onChange, onRemove, onMove }) {
 
           {/* Live Stimulus Preview Box */}
           <div style={{
-            marginTop: 10, padding: 14, background: "rgba(0,0,0,0.25)",
+            marginTop: 10, padding: 14, background: "var(--bg-subtle)",
             border: "1px dashed var(--border)", borderRadius: 8, display: "flex",
             alignItems: "center", justifyContent: "space-between"
           }}>

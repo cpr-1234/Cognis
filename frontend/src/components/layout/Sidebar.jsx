@@ -64,43 +64,10 @@ export default function Sidebar({ role = 'researcher' }) {
             width: '100%',
           }}
         >
-          <div
-            style={{
-              width: 38,
-              height: 38,
-              borderRadius: 10,
-              background: '#0a0d14',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              overflow: 'hidden',
-              flexShrink: 0,
-              border: '1px solid rgba(34, 211, 238, 0.25)',
-              boxShadow: '0 0 16px rgba(34, 211, 238, 0.25)',
-            }}
-          >
-            <img
-              src="/cognis-logo.png"
-              alt="COGNIS"
-              style={{
-                width: 36,
-                height: 36,
-                objectFit: 'cover',
-                mixBlendMode: 'screen',
-              }}
-            />
+          <div className="sidebar-logo-icon">
+            <img src="/cognis-logo.png" alt="COGNIS" />
           </div>
-          <span
-            style={{
-              fontSize: 18,
-              fontWeight: 800,
-              letterSpacing: '0.12em',
-              color: '#ffffff',
-              fontFamily: "'Inter', sans-serif",
-            }}
-          >
-            COGNIS
-          </span>
+          <span className="sidebar-logo-text">COGNIS</span>
         </NavLink>
       </div>
 

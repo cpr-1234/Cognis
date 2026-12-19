@@ -210,7 +210,7 @@ export default function ExperimentResults() {
           )}
 
           {/* Aggregate KPI Cards */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16, marginBottom: 24 }}>
+          <div className="kpi-grid-4">
             <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: "var(--radius)", padding: 20 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
                 <span style={{ fontSize: 12, color: "var(--text-muted)", fontWeight: 600, textTransform: "uppercase" }}>Participants</span>
@@ -279,7 +279,7 @@ export default function ExperimentResults() {
               <div style={{ overflowX: "auto" }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, textAlign: "left" }}>
                   <thead>
-                    <tr style={{ borderBottom: "1px solid var(--border)", color: "var(--text-muted)", background: "rgba(0,0,0,0.15)" }}>
+                    <tr style={{ borderBottom: "1px solid var(--border)", color: "var(--text-muted)", background: "var(--bg-table-head)" }}>
                       <th style={{ padding: "12px 18px" }}>Participant</th>
                       <th style={{ padding: "12px 18px" }}>Completed</th>
                       <th style={{ padding: "12px 18px" }}>Accuracy</th>
@@ -343,7 +343,7 @@ export default function ExperimentResults() {
                           {/* Expanded Trial Details */}
                           {isExpanded && (
                             <tr>
-                              <td colSpan={7} style={{ padding: "16px 24px", background: "rgba(0,0,0,0.25)", borderBottom: "1px solid var(--border)" }}>
+                              <td colSpan={7} style={{ padding: "16px 24px", background: "var(--bg-subtle)", borderBottom: "1px solid var(--border)" }}>
                                 <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-primary)", marginBottom: 8 }}>
                                   Trial-by-Trial Log for {s.anonymousParticipantId}:
                                 </div>
@@ -361,7 +361,7 @@ export default function ExperimentResults() {
                                     </thead>
                                     <tbody>
                                       {(s.trialResponses || []).map((t, tIdx) => (
-                                        <tr key={tIdx} style={{ borderBottom: "1px solid rgba(255,255,255,0.03)" }}>
+                                        <tr key={tIdx} style={{ borderBottom: "1px solid var(--border)" }}>
                                           <td style={{ padding: "6px 12px", color: "var(--text-muted)" }}>{tIdx + 1}</td>
                                           <td style={{ padding: "6px 12px", fontWeight: 600, color: t.displayColor || "inherit" }}>
                                             {t.stimulusValue || `[${t.stimulusType}]`}

@@ -556,24 +556,19 @@ export default function ExperimentRunner() {
     return (
       <div style={{
         minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center",
-        background: "radial-gradient(ellipse at 50% 30%, #1c1d2e 0%, #111218 70%)",
+        background: "var(--bg)",
         padding: 24, fontFamily: "Inter, sans-serif"
       }}>
         <div style={{
           maxWidth: 480, width: "100%", background: "var(--bg-card)",
           border: "1px solid var(--border)", borderRadius: 16, padding: "36px 32px",
-          boxShadow: "0 20px 40px rgba(0,0,0,0.5)"
+          boxShadow: "var(--shadow-card)"
         }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
-            <div style={{
-              width: 34, height: 34, borderRadius: 8, background: "#0a0d14",
-              border: "1px solid rgba(34, 211, 238, 0.25)",
-              display: "flex", alignItems: "center", justifyContent: "center",
-              boxShadow: "0 0 12px rgba(34, 211, 238, 0.25)", overflow: "hidden"
-            }}>
-              <img src="/cognis-logo.png" alt="COGNIS" style={{ width: 32, height: 32, objectFit: "cover", mixBlendMode: "screen" }} />
+            <div className="sidebar-logo-icon" style={{ width: 34, height: 34, borderRadius: 8 }}>
+              <img src="/cognis-logo.png" alt="COGNIS" style={{ width: 32, height: 32 }} />
             </div>
-            <span style={{ fontSize: 17, fontWeight: 800, color: "#ffffff", letterSpacing: "0.12em" }}>COGNIS</span>
+            <span className="sidebar-logo-text" style={{ fontSize: 17 }}>COGNIS</span>
           </div>
 
           <span style={{
@@ -759,7 +754,7 @@ export default function ExperimentRunner() {
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 28 }}>
             {hints.map((hint, i) => (
-              <div key={i} style={{ background: "rgba(0,0,0,0.2)", border: "1px solid var(--border)", borderRadius: 8, padding: 12 }}>
+              <div key={i} style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)", borderRadius: 8, padding: 12 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
                   <span style={{
                     fontFamily: "monospace", fontWeight: 800, fontSize: 14,

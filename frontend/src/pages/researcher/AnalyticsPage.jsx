@@ -189,7 +189,7 @@ export default function AnalyticsPage() {
           ) : (
             <>
               {/* Key KPI Cards from Real DB Data */}
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16, marginBottom: 24 }}>
+              <div className="kpi-grid-4">
                 <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: "var(--radius)", padding: 18 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
                     <span style={{ fontSize: 11, color: "var(--text-muted)", fontWeight: 600, textTransform: "uppercase" }}>
@@ -248,9 +248,10 @@ export default function AnalyticsPage() {
                   <span className="badge badge-success">Live MongoDB</span>
                 </div>
 
+                <div style={{ overflowX: "auto" }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, textAlign: "left" }}>
                   <thead>
-                    <tr style={{ borderBottom: "1px solid var(--border)", color: "var(--text-muted)", background: "rgba(0,0,0,0.15)" }}>
+                    <tr style={{ borderBottom: "1px solid var(--border)", color: "var(--text-muted)", background: "var(--bg-table-head)" }}>
                       <th style={{ padding: "12px 18px" }}>Anonymous ID</th>
                       <th style={{ padding: "12px 18px" }}>Experiment</th>
                       <th style={{ padding: "12px 18px" }}>Paradigm</th>
@@ -292,6 +293,7 @@ export default function AnalyticsPage() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               </div>
             </>
           )}

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { useAuth } from "../../context/AuthContext";
-import { authApi } from "../../services/api";
 import Sidebar from "../../components/layout/Sidebar";
 import Topbar from "../../components/layout/Topbar";
 import {
@@ -9,7 +8,7 @@ import {
 } from "lucide-react";
 
 export default function SettingsPage() {
-  const { user } = useAuth();
+  const { user, updateProfile } = useAuth();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -36,7 +35,7 @@ export default function SettingsPage() {
     setSavedSuccess(false);
 
     try {
-      const res = await authApi.updateProfile({
+      const res = await updateProfile({
         name: name.trim(),
         institution: institution.trim(),
         fieldOfStudy: fieldOfStudy.trim(),
@@ -45,13 +44,10 @@ export default function SettingsPage() {
         setSavedSuccess(true);
         setTimeout(() => setSavedSuccess(false), 3500);
       } else {
-        setSavedSuccess(true); // gracefully acknowledge local state
-        setTimeout(() => setSavedSuccess(false), 3500);
+        setErrorMsg(res?.error || "Failed to save settings. Please try again.");
       }
     } catch (err) {
-      // Even if endpoint is mocked or partial, save locally
-      setSavedSuccess(true);
-      setTimeout(() => setSavedSuccess(false), 3500);
+      setErrorMsg(err.message || "Failed to save settings. Please try again.");
     } finally {
       setSaving(false);
     }

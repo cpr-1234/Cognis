@@ -80,51 +80,6 @@ export default function ParticipantsPage() {
         }
       } catch (e) {}
 
-      // Fallback demo data if no sessions yet
-      if (allSessions.length === 0) {
-        allSessions.push(
-          {
-            id: "demo-1",
-            anonymousId: "P-8F92A1B3",
-            studyTitle: "Stroop Color-Word Interference Task",
-            experimentId: null,
-            type: "stroop",
-            completedAt: new Date(Date.now() - 3600000).toISOString(),
-            accuracy: 94,
-            meanRT: 412,
-            score: 1045,
-            trialsCount: 8,
-            status: "completed",
-          },
-          {
-            id: "demo-2",
-            anonymousId: "P-3C77D94E",
-            studyTitle: "Stroop Color-Word Interference Task",
-            experimentId: null,
-            type: "stroop",
-            completedAt: new Date(Date.now() - 7200000).toISOString(),
-            accuracy: 88,
-            meanRT: 468,
-            score: 970,
-            trialsCount: 8,
-            status: "completed",
-          },
-          {
-            id: "demo-3",
-            anonymousId: "P-EDA477EC",
-            studyTitle: "Automated Test Stroop Task",
-            experimentId: null,
-            type: "stroop",
-            completedAt: new Date(Date.now() - 14400000).toISOString(),
-            accuracy: 100,
-            meanRT: 407,
-            score: 1093,
-            trialsCount: 2,
-            status: "completed",
-          }
-        );
-      }
-
       setParticipants(allSessions);
     } catch (err) {
       console.error("Failed to load participants:", err);
@@ -199,7 +154,7 @@ export default function ParticipantsPage() {
           </div>
 
           {/* Metrics Cards */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16, marginBottom: 24 }}>
+          <div className="kpi-grid-4">
             <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: "var(--radius)", padding: 18 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
                 <span style={{ fontSize: 11, color: "var(--text-muted)", fontWeight: 600, textTransform: "uppercase" }}>Enrolled Participants</span>
@@ -278,13 +233,22 @@ export default function ParticipantsPage() {
                 Loading participants registry...
               </div>
             ) : filtered.length === 0 ? (
-              <div style={{ padding: 40, textAlign: "center", color: "var(--text-muted)" }}>
-                No participants matched your search criteria.
+              <div style={{ padding: 48, textAlign: "center", color: "var(--text-muted)" }}>
+                <Users size={34} color="var(--text-muted)" style={{ marginBottom: 10, opacity: 0.6 }} />
+                <div style={{ fontSize: 15, fontWeight: 600, color: "var(--text-primary)", marginBottom: 4 }}>
+                  {participants.length === 0 ? "No participant submissions yet" : "No matching participants"}
+                </div>
+                <div style={{ fontSize: 13 }}>
+                  {participants.length === 0
+                    ? "Publish an experiment and share the participant link to start collecting anonymized data."
+                    : "Try clearing your search or selecting a different experiment."}
+                </div>
               </div>
             ) : (
+              <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, textAlign: "left" }}>
                 <thead>
-                  <tr style={{ borderBottom: "1px solid var(--border)", color: "var(--text-muted)", background: "rgba(0,0,0,0.15)" }}>
+                  <tr style={{ borderBottom: "1px solid var(--border)", color: "var(--text-muted)", background: "var(--bg-table-head)" }}>
                     <th style={{ padding: "12px 18px" }}>Anonymous ID</th>
                     <th style={{ padding: "12px 18px" }}>Experiment / Study</th>
                     <th style={{ padding: "12px 18px" }}>Completed</th>
@@ -346,6 +310,7 @@ export default function ParticipantsPage() {
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </div>
         </main>

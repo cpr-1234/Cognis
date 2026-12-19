@@ -34,11 +34,12 @@ function AppRoutes() {
   if (loading) {
     return (
       <div style={{
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        height: '100vh', background: '#111', color: '#a0a0a0',
-        fontFamily: 'Inter, sans-serif', fontSize: 14,
+        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+        gap: 12, height: '100vh', background: 'var(--bg)', color: 'var(--text-secondary)',
+        fontFamily: 'Inter, system-ui, sans-serif', fontSize: 14,
       }}>
-        Loading Cognis...
+        <span className="spinner" style={{ width: 22, height: 22, borderColor: 'var(--border)', borderTopColor: 'var(--accent)' }} />
+        <span>Loading Cognis...</span>
       </div>
     );
   }

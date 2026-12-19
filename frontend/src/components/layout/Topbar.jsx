@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Search, Sun, Moon } from 'lucide-react';
 
 export default function Topbar() {
   const [query, setQuery] = useState('');
+  const searchRef = useRef(null);
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('cognis_theme') || 'dark';
   });
@@ -11,6 +12,20 @@ export default function Topbar() {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('cognis_theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    const handleShortcut = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchRef.current?.focus();
+      } else if (e.key === 'Escape' && document.activeElement === searchRef.current) {
+        setQuery('');
+        searchRef.current?.blur();
+      }
+    };
+    window.addEventListener('keydown', handleShortcut);
+    return () => window.removeEventListener('keydown', handleShortcut);
+  }, []);
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
@@ -22,13 +37,15 @@ export default function Topbar() {
       <div className="topbar-search">
         <Search size={14} className="topbar-search-icon" />
         <input
+          ref={searchRef}
           className="topbar-search-input"
           type="text"
+          aria-label="Search experiments and participants"
           placeholder="Search experiments, participants…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <span className="topbar-search-kbd">⌘ F</span>
+        <span className="topbar-search-kbd">⌘ K</span>
       </div>
 
       {/* Top Right: Light / Dark Theme Toggle */}
